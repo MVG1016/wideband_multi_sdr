@@ -1,109 +1,176 @@
-# Spectrum Analyzer for bladeRF 2.0
+# Wideband Multi-SDR
 
-Desktop application for the Nuand bladeRF 2.0 micro: spectrum analyzer with waterfall, CSV scanning, IQ recording, FM radio and a simple transmitter. Runs on Windows and Linux.
+A cross-platform C++ / Qt desktop application for wideband spectrum visualization, signal transmission, I/Q recording, frequency scanning, and FM demodulation across multiple Software Defined Radio (SDR) platforms.
+
+So far has been tested on:
+   - Nuand bladeRF 2.0
+   - Ettus Research USRP B205mini
+   - HackRF One
+
+Built around a unified hardware abstraction layer (`SdrDevice`), this tool lets you seamlessly switch between **Nuand bladeRF 2.0**, **Ettus Research USRP B205mini**, and **HackRF One** without changing your workflow.
+
+---
 
 ## Features
 
-**Spectrum and waterfall**
-- Sweeps any span within 70–6000 MHz (at least 0.1 MHz wide); RX1 or RX2.
-- Waterfall aligned with the spectrum, with adjustable color limits and row count (10–1000).
-- Mouse wheel zooms, left drag pans, double click shows the full span.
-- Markers: left click sets M1, right click sets M2 (both snap to the nearest peak), middle click clears. A marker can also be placed at a typed frequency. The difference between M1 and M2 is displayed.
-- Frequency and level readout at the cursor, Peak Search, Max Hold.
-- Spectrum smoothing: overlapped sweep, passband flattening and spike suppression. Turn it off for faster sweeps or short bursts.
-- Quick tune for faster sweeps (turned off automatically for spans over 1200 MHz and while transmitting).
+- **Unified Multi-SDR Backend (`SdrDevice`)**
+  - **bladeRF 2.0** (`BladeRfDevice`) via `libbladeRF`
+  - **USRP B205mini** (`UsrpDevice`) via `UHD` (USRP Hardware Driver)
+  - **HackRF One** (`HackRfDevice`) via `libhackrf`
+- **Wideband Spectrum & Waterfall (`Spectrum`, `SpectrumWidget`)**
+  - Real-time FFT computation and interactive spectrum/waterfall display
+  - Frequency tuning, span/zoom controls, and visual signal inspection
+- **Wideband Scanner (`Scanner`)**
+  - Automated frequency sweeping beyond the instantaneous bandwidth of a single SDR
+- **Signal Transmission (`Transmitter`, `TxPanel`)**
+  - Dedicated transmit control panel for signal generation and TX playback
+- **I/Q Recording (`Recorder`)**
+  - Capture raw baseband I/Q streams to disk for offline analysis or replay
+- **FM Radio & Demodulation (`FmRadio`, `Demodulator`)**
+  - Built-in FM demodulation and audio playback support
 
-**Other functions**
-- **Scan to CSV:** average level at each frequency step, at a fixed 30 dB gain (`time;frequency_MHz;power_dBFS`).
-- **IQ recording:** 0.6–40 MS/s, raw SC16 Q11, with a `.txt` file of parameters and the overrun count.
-- **FM radio:** wideband FM, mono, 50 µs de-emphasis.
-- **Transmitter:** TX1 or TX2, unmodulated carrier on one frequency or a looping frequency/gain sweep (47–6000 MHz).
+---
 
-The spectrum and CSV scan can run while transmitting (the spectrum is slower then). IQ recording and FM cannot.
+## Project Structure
 
-### About power levels
-The levels are **not calibrated**. The display shows `dBFS − gain + offset` and is marked "rel. dB" while the offset is 0. To get approximate dBm, feed a known signal and enter *real level − displayed level* as the dBm offset. The offset depends on frequency and gain.
+```text
+├── CMakeLists.txt
+└── src/
+    ├── main.cpp
+    ├── MainWindow.h / .cpp        # Main application GUI
+    ├── SdrDevice.h / .cpp         # Abstract base interface for SDR hardware
+    ├── BladeRfDevice.h / .cpp     # bladeRF 2.0 backend
+    ├── UsrpDevice.h / .cpp        # USRP B205mini backend
+    ├── HackRfDevice.h / .cpp      # HackRF One backend
+    ├── Spectrum.h / .cpp          # FFT and spectrum processing
+    ├── SpectrumWidget.h           # Interactive spectrum/waterfall widget
+    ├── Scanner.h / .cpp           # Wideband frequency scanner
+    ├── Transmitter.h / .cpp       # Signal transmission logic
+    ├── TxPanel.h                  # TX control UI panel
+    ├── Recorder.h / .cpp          # I/Q stream recorder
+    ├── Demodulator.h              # Demodulation pipeline
+    └── FmRadio.h / .cpp           # FM radio receiver module
+```
 
-## Installation on Windows 10/11
+---
 
-1. **bladeRF:** run the official [Windows installer](https://www.nuand.com/win_installers/) (drivers, library, headers). The project expects `C:\Program Files\bladeRF`.
-2. **Compiler:** install [Visual Studio 2022 Build Tools](https://visualstudio.microsoft.com/downloads/) with *Desktop development with C++*.
-3. **CMake 3.21+:** included in the Build Tools, or from [cmake.org](https://cmake.org/download/).
-4. **Qt 6** (MSVC 64-bit), with the Qt online installer, or with Python:
-   ```powershell
-   py -m pip install aqtinstall
-   py -m aqt install-qt windows desktop 6.8.3 win64_msvc2022_64 -O C:\Qt
-   ```
-5. **Check the board** (USB 3.0 port):
-   ```powershell
-   & "C:\Program Files\bladeRF\x64\bladeRF-cli.exe" -p
-   ```
-6. **Build and run** from the project folder:
-   ```powershell
-   cmake -S . -B build -A x64
-   cmake --build build --config Release
-   .\build\Release\bladerf.exe
-   ```
+## Prerequisites & Preparation
 
-For non-default paths add `-DBLADERF_DIR="..."` or `-DCMAKE_PREFIX_PATH="C:\Qt\<version>\msvc2022_64"`.
+Before building the project, install the core build tools, Qt, FFT libraries (if required by your `CMakeLists.txt`), and the host drivers for the SDR devices you plan to use.
 
-## Installation on Linux (Ubuntu / Debian)
+### Linux (Ubuntu / Debian)
 
-1. **Install packages:**
+1. **Install build tools & Qt dependencies:**
    ```bash
    sudo apt update
-   sudo apt install build-essential cmake pkg-config qt6-base-dev libbladerf-dev bladerf alsa-utils
+   sudo apt install -y build-essential cmake git pkg-config \
+       qtbase5-dev qtmultimedia5-dev libfftw3-dev
    ```
-2. **Allow access without `sudo`** (only if the board is not accessible). This rule gives every local user access:
+   *(If your `CMakeLists.txt` targets Qt6 instead of Qt5, replace the Qt5 packages with `qt6-base-dev qt6-multimedia-dev`.)*
+
+2. **Install SDR drivers & development headers:**
    ```bash
-   echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2cf0", ATTR{idProduct}=="5250", MODE="0666"' | sudo tee /etc/udev/rules.d/88-bladerf2.rules
-   sudo udevadm control --reload-rules
+   # HackRF One
+   sudo apt install -y hackrf libhackrf-dev
+
+   # bladeRF 2.0
+   sudo apt install -y bladerf libbladerf-dev
+
+   # USRP B205mini (UHD)
+   sudo apt install -y uhd-host libuhd-dev
    ```
-   Reconnect the board, then check it with `bladeRF-cli -p`.
-3. **Build and run:**
+
+3. **Download FPGA images / firmware (required for USRP & recommended for bladeRF):**
    ```bash
-   cmake -S . -B build
-   cmake --build build -j
-   ./build/bladerf
+   # USRP FPGA images
+   sudo uhd_images_downloader
+
+   # Verify connected devices
+   hackrf_info
+   bladeRF-cli -p
+   uhd_find_devices
    ```
 
-## FPGA image
-The FPGA must be configured. If the board does not load it from its own flash, download the image for your model (`hostedxA4.rbf`, `hostedxA5.rbf` or `hostedxA9.rbf`) from [nuand.com/fpga_images](https://www.nuand.com/fpga_images/) and put it in `%APPDATA%\Nuand\bladeRF\` (Windows) or `~/.config/Nuand/bladeRF/` (Linux).
+4. **Set up USB permissions (udev rules):**
+   Ensure your user can access the SDRs without `sudo`. Add yourself to `plugdev` if needed and reload udev rules:
+   ```bash
+   sudo usermod -aG plugdev $USER
+   sudo udevadm control --reload-rules && sudo udevadm trigger
+   ```
+   *Log out and log back in for group changes to take effect.*
 
-## Application icon
-`CMakeLists.txt` uses `icon.png`, `app.rc` and (on Windows) `icon.ico`. Keep them in the project root. `app.rc` contains one line:
+---
+
+### Windows (10 / 11)
+
+1. **Install core build tools:**
+   - **Visual Studio 2022** (with the *Desktop development with C++* workload) or **MinGW-w64**
+   - **CMake** (3.16+) — make sure to add CMake to your system `PATH`
+   - **Qt** (Qt5 or Qt6, matching your `CMakeLists.txt`) via the Qt Online Installer, including the **Qt Multimedia** module
+
+2. **Install SDR drivers & SDKs:**
+   - **bladeRF 2.0:** Download and install the latest Windows installer from the official Nuand releases page. Ensure `bladeRF.dll` and the `include/` + `lib/` directories are available.
+   - **USRP B205mini (UHD):** Download and install the Ettus UHD Windows installer. After installation, run `uhd_images_downloader.exe` from the UHD `bin` folder (or Command Prompt) to fetch the B205mini FPGA images.
+   - **HackRF One:** Install the **WinUSB** driver for the HackRF using **Zadig**, and obtain `libhackrf` headers/libraries (e.g., via `vcpkg`, MSYS2, or building `hackrf/host` from source).
+
+3. **Recommended (vcpkg) for easier C++ dependency management:**
+   ```powershell
+   git clone https://github.com/microsoft/vcpkg.git
+   .\vcpkg\bootstrap-vcpkg.bat
+   .\vcpkg\vcpkg install fftw3:x64-windows
+   ```
+
+---
+
+## Building from Source
+
+### Linux
+
+```bash
+git clone https://github.com/<your-username>/<your-repo-name>.git
+cd <your-repo-name>
+
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release ..
+cmake --build . -j$(nproc)
 ```
-IDI_ICON1 ICON "icon.ico"
+
+Run the application:
+```bash
+./wideband_multi_sdr
+```
+*(The exact executable name is defined in `CMakeLists.txt`.)*
+
+### Windows (PowerShell / Developer Command Prompt)
+
+```powershell
+git clone https://github.com/<your-username>/<your-repo-name>.git
+cd <your-repo-name>
+
+mkdir build
+cd build
+
+cmake -DCMAKE_PREFIX_PATH="C:\Qt\<version>\msvc2019_64" ..
+cmake --build . --config Release
 ```
 
-## Usage
-1. Click **Connect**.
-2. Set *From*, *To*, gain and channel, then click **Start**. Click **Stop** before changing them.
+> **Tip:** If CMake cannot locate `bladeRF`, `UHD`, or `libhackrf`, pass their installation paths explicitly using `-DCMAKE_PREFIX_PATH` or set the corresponding environment variables (`UHD_DIR`, `BLADERF_ROOT`, `HACKRF_ROOT`).
 
-CSV files, IQ recordings and the application log are saved to `Documents/bladerf/logs`. IQ files are large: 4 bytes per sample (8 MB/s at 2 MS/s).
+> **Runtime DLLs on Windows:** Make sure `windeployqt` is run against the built `.exe` and that `uhd.dll`, `bladeRF.dll`, and `hackrf.dll` (and their dependencies like `libusb-1.0.dll`) are in the same folder as the executable or in your system `PATH`.
 
-Reading a recording in Python:
-```python
-import numpy as np
-raw = np.fromfile("file.sc16q11", dtype=np.int16)
-iq = (raw[0::2] + 1j * raw[1::2]) / 2048.0
-```
+---
 
-## Project structure
-| File in `src/` | Purpose |
-|---|---|
-| `main.cpp`, `MainWindow.*` | application and main window |
-| `SpectrumWidget.h`, `TxPanel.h` | plot and transmit panel |
-| `BladeRfDevice.*` | libbladeRF wrapper |
-| `Spectrum.*`, `Scanner.*` | sweep, FFT, CSV scan |
-| `Recorder.*`, `FmRadio.*`, `Transmitter.*` | recording, FM, transmission |
+## Usage Overview
 
-## Troubleshooting
-- **No device available:** close other SDR programs and reconnect the board.
-- **`rx` timeout:** use a USB 3.0 port and a good cable.
-- **CMakeCache path error after moving the project:** delete `build` and configure again.
-- **`LNK1168`:** the application is still running; close it (`taskkill /IM bladerf.exe /F`).
-- **Freezes when restarting reception during transmission:** stop TX, reconnect the board and restart.
+1. **Connect Hardware:** Plug in your bladeRF 2.0, USRP B205mini, or HackRF One via a USB 3.0 port (USB 2.0 works for HackRF One).
+2. **Select Device:** Launch the application and choose the connected SDR device from the main interface.
+3. **Inspect Spectrum:** Start the stream to view the live spectrum and waterfall display. Adjust center frequency, sample rate, and gain as needed.
+4. **Scan:** Use the scanner controls to sweep across wider frequency bands.
+5. **Record I/Q:** Enable the recorder to save raw baseband I/Q samples to disk.
+6. **Transmit:** Open the TX panel to configure and start signal transmission. *(Always ensure you have proper authorization/licensing and use an appropriate antenna or attenuator/dummy load when transmitting.)*
+7. **FM Radio:** Switch to the FM demodulator mode to listen to broadcast FM signals.
+
+---
 
 
 ![alt text](bladerf.png)
