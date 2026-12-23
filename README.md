@@ -173,8 +173,8 @@ cmake --build . --config Release
 ---
 
 
-![alt text](bladerf.png)
+![alt text](/pics/bladerf.png)
 
-![alt text](hackrf.png)
+![alt text](/pics/hackrf.png)
 
-![alt text](usrp_205b-mini.png)
+![alt text](/pics/usrp_205b-mini.png)
