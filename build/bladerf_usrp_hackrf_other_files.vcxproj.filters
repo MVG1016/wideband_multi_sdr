@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\cpp_ptojects\wideband_multi_sdr\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="C:\cpp_ptojects\wideband_multi_sdr\icon.png">
+      <Filter>Resources</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\cpp_ptojects\wideband_multi_sdr\build\.qt\rcc\icons.qrc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{011477CD-BCAB-3893-9876-02AC462DDD7A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

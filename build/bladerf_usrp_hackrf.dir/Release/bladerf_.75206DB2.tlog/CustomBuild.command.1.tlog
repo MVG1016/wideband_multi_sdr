@@ -1,0 +1,20 @@
+^C:\CPP_PTOJECTS\BLADERF_USRP_HACKRF\BUILD\CMAKEFILES\70F5D2580DF3C49E15C18F3B882339A0\QRC_ICONS.CPP.RULE
+setlocal
+C:\Qt\6.8.3\msvc2022_64\bin\rcc.exe --output C:/cpp_ptojects/bladerf_usrp_hackrf/build/.qt/rcc/qrc_icons.cpp --name icons C:/cpp_ptojects/bladerf_usrp_hackrf/build/.qt/rcc/icons.qrc --no-zstd
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\CPP_PTOJECTS\BLADERF_USRP_HACKRF\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/cpp_ptojects/bladerf_usrp_hackrf -BC:/cpp_ptojects/bladerf_usrp_hackrf/build --check-stamp-file C:/cpp_ptojects/bladerf_usrp_hackrf/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,20 @@
+^C:\CPP_PTOJECTS\WIDEBAND_MULTI_SDR\BUILD\CMAKEFILES\268AF912326ACD2ABE541A3B724D78F0\QRC_ICONS.CPP.RULE
+setlocal
+C:\Qt\6.8.3\msvc2022_64\bin\rcc.exe --output C:/cpp_ptojects/wideband_multi_sdr/build/.qt/rcc/qrc_icons.cpp --name icons C:/cpp_ptojects/wideband_multi_sdr/build/.qt/rcc/icons.qrc --no-zstd
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\CPP_PTOJECTS\WIDEBAND_MULTI_SDR\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/cpp_ptojects/wideband_multi_sdr -BC:/cpp_ptojects/wideband_multi_sdr/build --check-stamp-file C:/cpp_ptojects/wideband_multi_sdr/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,12 @@
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\main.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\main.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\MainWindow.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\MainWindow.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\SdrDevice.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\SdrDevice.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\BladeRfDevice.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\BladeRfDevice.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\Scanner.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\Scanner.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\Spectrum.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\Spectrum.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\Recorder.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\Recorder.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\FmRadio.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\FmRadio.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\Transmitter.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\Transmitter.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\UsrpDevice.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\UsrpDevice.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\build\.qt\rcc\qrc_icons.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\qrc_icons.obj
+C:\cpp_ptojects\bladerf_usrp_hackrf\src\HackRfDevice.cpp;C:\cpp_ptojects\bladerf_usrp_hackrf\build\bladerf_usrp_hackrf.dir\Release\HackRfDevice.obj

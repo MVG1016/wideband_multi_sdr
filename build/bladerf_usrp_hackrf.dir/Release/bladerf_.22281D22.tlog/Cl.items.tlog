@@ -1,0 +1,12 @@
+C:\cpp_ptojects\wideband_multi_sdr\src\main.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\main.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\MainWindow.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\MainWindow.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\SdrDevice.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\SdrDevice.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\BladeRfDevice.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\BladeRfDevice.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\Scanner.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\Scanner.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\Spectrum.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\Spectrum.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\Recorder.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\Recorder.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\FmRadio.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\FmRadio.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\Transmitter.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\Transmitter.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\UsrpDevice.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\UsrpDevice.obj
+C:\cpp_ptojects\wideband_multi_sdr\build\.qt\rcc\qrc_icons.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\qrc_icons.obj
+C:\cpp_ptojects\wideband_multi_sdr\src\HackRfDevice.cpp;C:\cpp_ptojects\wideband_multi_sdr\build\bladerf_usrp_hackrf.dir\Release\HackRfDevice.obj

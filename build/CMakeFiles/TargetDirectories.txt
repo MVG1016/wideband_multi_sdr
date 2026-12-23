@@ -1,0 +1,4 @@
+C:/cpp_ptojects/wideband_multi_sdr/build/CMakeFiles/bladerf_usrp_hackrf.dir
+C:/cpp_ptojects/wideband_multi_sdr/build/CMakeFiles/bladerf_usrp_hackrf_other_files.dir
+C:/cpp_ptojects/wideband_multi_sdr/build/CMakeFiles/ALL_BUILD.dir
+C:/cpp_ptojects/wideband_multi_sdr/build/CMakeFiles/ZERO_CHECK.dir

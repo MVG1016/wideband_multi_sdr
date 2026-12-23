@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="icon.png">C:/cpp_ptojects/wideband_multi_sdr/icon.png</file>
+  </qresource>
+</RCC>
+

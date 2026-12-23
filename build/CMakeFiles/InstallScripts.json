@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/cpp_ptojects/wideband_multi_sdr/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
